@@ -1,0 +1,324 @@
+{
+	"info": {
+		"_postman_id": "b11384c1-258c-4593-9737-d536be333879",
+		"name": "Data Cloud Integration",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "3359450"
+	},
+	"item": [
+		{
+			"name": "schema",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"customer\": {\n    \"id\": 1,\n    \"first_name\": \"Alex\",\n    \"last_name\": \"Martinez\",\n    \"email\": \"alex@sf.com\",\n    \"address\": {\n      \"street\": \"415 Mission Street\",\n      \"city\": \"San Francisco\",\n      \"state\": \"CA\",\n      \"postalCode\": \"94105\",\n      \"geo\": {\n        \"lat\": 37.78916,\n        \"lng\": -122.39521\n      }\n    }\n  }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{host}}/api/schema?openapiversion=3.0.3",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"schema"
+					],
+					"query": [
+						{
+							"key": "openapiversion",
+							"value": "3.0.3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "query",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "SELECT \n    cast(id__c as int) as id__c, \n    first_name__c, \n    last_name__c, \n    email__c,\n    street__c,\n    city__c,\n    state__c,\n    postalCode__c,\n    lat__c,\n    lng__c\nFROM MuleSoft_Customers_customer_9E21DBF9__dll\nORDER BY id__c",
+					"options": {
+						"raw": {
+							"language": "text"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{host}}/api/query",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"query"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "streaming - insert",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"id\": 1,\n        \"first_name\": \"Alex\",\n        \"last_name\": \"Martinez\",\n        \"email\": \"alex@sf.com\",\n        \"street\": \"415 Mission Street\",\n        \"city\": \"San Francisco\",\n        \"state\": \"CA\",\n        \"postalCode\": \"94105\",\n        \"lat\": 37.78916,\n        \"lng\": -122.39521\n    },\n    {\n        \"id\": 2,\n        \"first_name\": \"Akshata\",\n        \"last_name\": \"Sawant\",\n        \"email\": \"akshata@sf.com\",\n        \"street\": \"415 Mission Street\",\n        \"city\": \"San Francisco\",\n        \"state\": \"CA\",\n        \"postalCode\": \"94105\",\n        \"lat\": 37.78916,\n        \"lng\": -122.39521\n    },\n    {\n        \"id\": 3,\n        \"first_name\": \"Danielle\",\n        \"last_name\": \"Larregui\",\n        \"email\": \"danielle@sf.com\",\n        \"street\": \"415 Mission Street\",\n        \"city\": \"San Francisco\",\n        \"state\": \"CA\",\n        \"postalCode\": \"94105\",\n        \"lat\": 37.78916,\n        \"lng\": -122.39521\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{host}}/api/insert?sourceApiName=MuleSoft_Customers&objectName=customer",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"insert"
+					],
+					"query": [
+						{
+							"key": "sourceApiName",
+							"value": "MuleSoft_Customers"
+						},
+						{
+							"key": "objectName",
+							"value": "customer"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "streaming - delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n  1,\n  3\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{host}}/api/delete?sourceApiName=MuleSoft_Customers&objectName=customer",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"delete"
+					],
+					"query": [
+						{
+							"key": "sourceApiName",
+							"value": "MuleSoft_Customers"
+						},
+						{
+							"key": "objectName",
+							"value": "customer"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bulk - get all jobs",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{host}}/api/bulk",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"bulk"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bulk - upsert (CSV)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "id,first_name,last_name,email,street,city,state,postalCode,lat,lng\n1,Alex,Martinez,alex@sf.com,415 Mission Street,San Francisco,CA,94105,37.78916,-122.39521\n2,Akshata,Sawant,akshata@sf.com,415 Mission Street,San Francisco,CA,94105,37.78916,-122.39521\n3,Danielle,Larregui,danielle@sf.com,415 Mission Street,San Francisco,CA,94105,37.78916,-122.39521\n",
+					"options": {
+						"raw": {
+							"language": "text"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{host}}/api/bulk/upsert?sourceApiName=MuleSoft_Customers&objectName=customer",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"bulk",
+						"upsert"
+					],
+					"query": [
+						{
+							"key": "sourceApiName",
+							"value": "MuleSoft_Customers"
+						},
+						{
+							"key": "objectName",
+							"value": "customer"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bulk - upsert (JSON)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"id\": 1,\n        \"first_name\": \"Alex\",\n        \"last_name\": \"Martinez\",\n        \"email\": \"alex@sf.com\",\n        \"street\": \"415 Mission Street\",\n        \"city\": \"San Francisco\",\n        \"state\": \"CA\",\n        \"postalCode\": \"94105\",\n        \"lat\": 37.78916,\n        \"lng\": -122.39521\n    },\n    {\n        \"id\": 2,\n        \"first_name\": \"Akshata\",\n        \"last_name\": \"Sawant\",\n        \"email\": \"akshata@sf.com\",\n        \"street\": \"415 Mission Street\",\n        \"city\": \"San Francisco\",\n        \"state\": \"CA\",\n        \"postalCode\": \"94105\",\n        \"lat\": 37.78916,\n        \"lng\": -122.39521\n    },\n    {\n        \"id\": 3,\n        \"first_name\": \"Danielle\",\n        \"last_name\": \"Larregui\",\n        \"email\": \"danielle@sf.com\",\n        \"street\": \"415 Mission Street\",\n        \"city\": \"San Francisco\",\n        \"state\": \"CA\",\n        \"postalCode\": \"94105\",\n        \"lat\": 37.78916,\n        \"lng\": -122.39521\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{host}}/api/bulk/upsert?sourceApiName=MuleSoft_Customers&objectName=customer",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"bulk",
+						"upsert"
+					],
+					"query": [
+						{
+							"key": "sourceApiName",
+							"value": "MuleSoft_Customers"
+						},
+						{
+							"key": "objectName",
+							"value": "customer"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bulk - get job info",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{host}}/api/bulk/fc9b6063-fe23-4c5e-86fc-3c7d4c15eb59?sourceApiName=MuleSoft_Customers&objectName=customer",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"bulk",
+						"fc9b6063-fe23-4c5e-86fc-3c7d4c15eb59"
+					],
+					"query": [
+						{
+							"key": "sourceApiName",
+							"value": "MuleSoft_Customers"
+						},
+						{
+							"key": "objectName",
+							"value": "customer"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "bulk - delete job",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{host}}/api/bulk/11cca9b5-a316-42b5-84d7-57155d17941e",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"bulk",
+						"11cca9b5-a316-42b5-84d7-57155d17941e"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "password",
+				"value": "{{password}}",
+				"type": "string"
+			},
+			{
+				"key": "username",
+				"value": "{{username}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
